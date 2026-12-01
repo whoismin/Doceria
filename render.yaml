@@ -52,7 +52,7 @@ services:
     name: doce-venda
     runtime: image
     image:
-      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-venda:latest
+      url: docker.io/whoism1n/doce-venda:latest
     plan: free
     envVars:
       - key: GESTAO_URL           # URL pública do doce-gestao
