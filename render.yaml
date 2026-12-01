@@ -30,7 +30,7 @@ services:
     name: doce-gestao
     runtime: image
     image:
-      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-gestao:latest
+      url: docker.io/whoism1n/doce-gestao:latest
     plan: free
     envVars:
       - key: RABBITMQ_HOST
@@ -76,7 +76,7 @@ services:
     name: doce-relatorio
     runtime: image
     image:
-      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-relatorio:latest
+      url: docker.io/whoism1n/doce-relatorio:latest
     plan: free
     envVars:
       - key: GESTAO_URL
