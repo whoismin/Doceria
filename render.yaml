@@ -14,7 +14,7 @@ services:
     name: doce-login
     runtime: image
     image:
-      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-login:latest
+      url: docker.io/whoism1n/doce-login:latest
     plan: free
     envVars:
       - key: MONGODB_URI          # string do MongoDB Atlas
