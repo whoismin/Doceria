@@ -52,7 +52,9 @@ export default {
     }
 
     const entrada = new URL(request.url)
-    const caminho = entrada.pathname.replace(/^\/api/, '')
+    // o vercel.json manda o caminho original em ?path=...
+    const caminho = '/' + (entrada.searchParams.get('path') ?? '')
+    entrada.searchParams.delete('path')
     // só repassa rotas do sistema (evita usar o proxy para outras URLs)
     if (!caminho.startsWith('/fatec/')) return json(404, 'Rota não encontrada.')
     const destino = gateway + caminho + entrada.search
