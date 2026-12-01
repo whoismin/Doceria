@@ -102,7 +102,7 @@ services:
     name: doce-gateway
     runtime: image
     image:
-      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-gateway:latest
+      url: docker.io/whoism1n/doce-gateway:latest
     plan: free
     envVars:
       - key: LOGIN_URL
