@@ -1,0 +1,12 @@
+# segredos: nunca versionar
+.env
+.env.*
+!.env.example
+
+# build
+target/
+node_modules/
+dist/
+.idea/
+.vscode/
+*.iml

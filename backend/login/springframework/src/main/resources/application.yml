@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: login
+  mongodb:
+    # MongoDB Atlas: mongodb+srv://USUARIO:SENHA@cluster.xxxx.mongodb.net/fatec?retryWrites=true&w=majority
+    # Em produção vem da variável de ambiente MONGODB_URI (nunca no código).
+    uri: ${MONGODB_URI:mongodb://localhost:27017/fatec}
+  data:
+    mongodb:
+      auto-index-creation: true
+
+app:
+  jwt:
+    # OBRIGATÓRIO (mínimo 32 caracteres, o MESMO valor no gateway). Sem valor
+    # padrão de propósito: se faltar, a aplicação não sobe (falha rápida) em vez
+    # de rodar com um segredo conhecido. Local: export JWT_SECRET=... (ver .env.example)
+    secret: ${JWT_SECRET}
+  cookie:
+    # Em produção (HTTPS): COOKIE_SECURE=true. Em http://localhost o navegador
+    # descarta cookies "Secure", então o padrão é false para testes locais.
+    secure: ${COOKIE_SECURE:false}
+    # Lax = cookie de primeira parte (front chama /api na própria Vercel -> proxy).
+    # None = só se o front chamar o gateway direto de outro domínio.
+    same-site: ${COOKIE_SAMESITE:Lax}
+    partitioned: ${COOKIE_PARTITIONED:false}

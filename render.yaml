@@ -1,0 +1,119 @@
+# Blueprint do Render - Doce Atelier (5 microsserviços do back-end).
+#
+# O fluxo de deploy automatizado já existe em .github/workflows/ci-cd.yml:
+#   git push (main) -> GitHub Actions -> build da imagem -> Docker Hub -> Deploy Hook do Render
+# Este arquivo cria os 5 serviços no Render apontando para essas imagens.
+#
+# ANTES de usar: troque SEU_USUARIO_DOCKERHUB pelo usuário do Docker Hub
+# (as imagens são publicadas pelo workflow como doce-gateway, doce-login, ...).
+#
+# Variáveis com "sync: false" NÃO ficam no repositório: o Render pergunta o valor
+# no painel na hora de criar o Blueprint (segredos e URLs). Ver README > Deploy.
+services:
+  - type: web
+    name: doce-login
+    runtime: image
+    image:
+      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-login:latest
+    plan: free
+    envVars:
+      - key: MONGODB_URI          # string do MongoDB Atlas
+        sync: false
+      - key: JWT_SECRET           # mínimo 32 caracteres, IGUAL ao do gateway
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: Lax
+
+  - type: web
+    name: doce-gestao
+    runtime: image
+    image:
+      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-gestao:latest
+    plan: free
+    envVars:
+      - key: RABBITMQ_HOST
+        sync: false
+      - key: RABBITMQ_PORT
+        value: "5671"
+      - key: RABBITMQ_SSL
+        value: "true"
+      - key: RABBITMQ_USER
+        sync: false
+      - key: RABBITMQ_PASSWORD
+        sync: false
+      - key: RABBITMQ_VHOST
+        sync: false
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: web
+    name: doce-venda
+    runtime: image
+    image:
+      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-venda:latest
+    plan: free
+    envVars:
+      - key: GESTAO_URL           # URL pública do doce-gestao
+        sync: false
+      - key: RABBITMQ_HOST
+        sync: false
+      - key: RABBITMQ_PORT
+        value: "5671"
+      - key: RABBITMQ_SSL
+        value: "true"
+      - key: RABBITMQ_USER
+        sync: false
+      - key: RABBITMQ_PASSWORD
+        sync: false
+      - key: RABBITMQ_VHOST
+        sync: false
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: web
+    name: doce-relatorio
+    runtime: image
+    image:
+      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-relatorio:latest
+    plan: free
+    envVars:
+      - key: GESTAO_URL
+        sync: false
+      - key: LOGIN_URL            # URL pública do doce-login
+        sync: false
+      - key: RABBITMQ_HOST
+        sync: false
+      - key: RABBITMQ_PORT
+        value: "5671"
+      - key: RABBITMQ_SSL
+        value: "true"
+      - key: RABBITMQ_USER
+        sync: false
+      - key: RABBITMQ_PASSWORD
+        sync: false
+      - key: RABBITMQ_VHOST
+        sync: false
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: web
+    name: doce-gateway
+    runtime: image
+    image:
+      url: docker.io/SEU_USUARIO_DOCKERHUB/doce-gateway:latest
+    plan: free
+    envVars:
+      - key: LOGIN_URL
+        sync: false
+      - key: GESTAO_URL
+        sync: false
+      - key: VENDA_URL
+        sync: false
+      - key: RELATORIO_URL
+        sync: false
+      - key: JWT_SECRET           # IGUAL ao do login
+        sync: false
+      - key: APP_CORS_ORIGINS     # URL do site na Vercel (https://....vercel.app)
+        sync: false
