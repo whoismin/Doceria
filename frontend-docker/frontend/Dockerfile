@@ -4,14 +4,14 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-# O navegador chama /api no próprio domínio; o nginx repassa ao gateway
+# O navegador chama /api no proprio dominio; o nginx repassa ao gateway
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # ---- runtime (nginx) ----
 FROM nginx:1.27-alpine
-# valores padrão; no Render, defina GATEWAY_URL e GATEWAY_HOST
+# valores padrao; no Render, defina GATEWAY_URL e GATEWAY_HOST se precisar
 ENV PORT=80 \
     GATEWAY_URL=https://doce-gateway.onrender.com \
     GATEWAY_HOST=doce-gateway.onrender.com

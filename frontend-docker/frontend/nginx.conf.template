@@ -3,7 +3,7 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
-  # /api/fatec/... -> gateway/fatec/... (tira o /api, como a função do Vercel)
+  # /api/fatec/... -> gateway/fatec/... (tira o /api, como a funcao do Vercel)
   location /api/ {
     proxy_pass ${GATEWAY_URL}/;
     proxy_http_version 1.1;
